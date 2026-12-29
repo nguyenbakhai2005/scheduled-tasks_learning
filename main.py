@@ -14,9 +14,8 @@ MY_PASSWORD = os.environ.get("MY_PASSWORD")
 # 2. Check if today matches a birthday in the birthdays.csv
 # HINT 1: Create a tuple from today's month and day using datetime. e.g.
 # today = (today_month, today_day)
-now = dt.datetime.utcnow() + dt.timedelta(hours=7)
-today_month = now.month
-today_day = now.day
+today_month = dt.datetime.now().month
+today_day = dt.datetime.now().day
 today = (today_month, today_day)
 # HINT 2: Use pandas to read the birthdays.csv
 data = pd.read_csv("birthdays.csv")
@@ -43,7 +42,7 @@ if today in birthdays_dict:
     with open(file_path) as file:
         content = file.read()
         content = content.replace("[NAME]", birthday_person["name"])
-    with smtplib.SMTP("smtp.gmail.com") as connection:
+    with smtplib.SMTP("smtp.gmail.com", 587) as connection:
         connection.starttls()
         connection.login(user = MY_EMAIL, password = MY_PASSWORD)
         connection.sendmail(from_addr = MY_EMAIL, to_addrs = birthday_person["email"], msg = f"Subject:Happy Birthday!\n\n{content}")
