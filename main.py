@@ -42,7 +42,7 @@ if today in birthdays_dict:
     with open(file_path) as file:
         content = file.read()
         content = content.replace("[NAME]", birthday_person["name"])
-    with smtplib.SMTP("smtp.gmail.com", 587) as connection:
+    with smtplib.SMTP("smtp.gmail.com", 465) as connection:
         connection.starttls()
         connection.login(user = MY_EMAIL, password = MY_PASSWORD)
         connection.sendmail(from_addr = MY_EMAIL, to_addrs = birthday_person["email"], msg = f"Subject:Happy Birthday!\n\n{content}")
