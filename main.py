@@ -2,13 +2,15 @@ import pandas as pd
 import smtplib
 import datetime as dt
 import random
+import os
 ##################### Normal Starting Project ######################
 # 1. Update the birthdays.csv with your friends & family's details. 
 # HINT: Make sure one of the entries matches today's date for testing purposes. e.g.
 #name,email,year,month,day
 #YourName,your_own@email.com,today_year,today_month,today_day
-my_email = "nbk20112005@gmail.com"
-password = "igwy zrce spsf vhro"
+# AFTER (secrets stored securely in GitHub)
+MY_EMAIL = os.environ.get("MY_EMAIL")
+MY_PASSWORD = os.environ.get("MY_PASSWORD")
 # 2. Check if today matches a birthday in the birthdays.csv
 # HINT 1: Create a tuple from today's month and day using datetime. e.g.
 # today = (today_month, today_day)
@@ -42,8 +44,8 @@ if today in birthdays_dict:
         content = content.replace("[NAME]", birthday_person["name"])
     with smtplib.SMTP("smtp.gmail.com") as connection:
         connection.starttls()
-        connection.login(user = my_email, password = password)
-        connection.sendmail(from_addr = my_email, to_addrs = birthday_person["email"], msg = f"Subject:Happy Birthday!\n\n{content}")
+        connection.login(user = MY_EMAIL, password = MY_PASSWORD)
+        connection.sendmail(from_addr = MY_EMAIL, to_addrs = birthday_person["email"], msg = f"Subject:Happy Birthday!\n\n{content}")
 # 3. If there is a match, pick a random letter (letter_1.txt/letter_2.txt/letter_3.txt) from letter_templates and replace the [NAME] with the person's actual name from birthdays.csv
 # HINT 1: Think about the relative file path to open each letter. 
 # HINT 2: Use the random module to get a number between 1-3 to pick a randome letter.
